@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ophtalmo.controllers.RendezVousController"
+      spacing="10" 
+      style="-fx-padding: 20; -fx-background-color: #f8f9fa;"
+      prefWidth="450">
+
+    <Label fx:id="titleLabel" text="Nouveau Rendez-vous" 
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    
+    <Separator/>
+    
+    <GridPane hgap="10" vgap="15">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+        
+        <!-- Patient -->
+        <Label text="Patient:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="patientLabel" text="Sélectionnez un patient" 
+               style="-fx-font-weight: bold; -fx-text-fill: #2980b9;"
+               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        
+        <!-- Motif -->
+        <Label text="Motif*:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="motifComboBox" promptText="Sélectionnez un motif" 
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        
+        <!-- Date -->
+        <Label text="Date*:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="datePicker" 
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        
+        <!-- Heure -->
+        <Label text="Heure*:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Spinner fx:id="heureSpinner" prefWidth="60" editable="true"/>
+            <Label text="h"/>
+            <Spinner fx:id="minuteSpinner" prefWidth="60" editable="true"/>
+        </HBox>
+        
+        <!-- Notes -->
+        <Label text="Notes:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextArea fx:id="notesArea" promptText="Notes supplémentaires..." 
+                  prefRowCount="4" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        
+    </GridPane>
+    
+    <Separator/>
+    
+    <!-- Boutons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" 
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+        <Button fx:id="saveButton" text="Ajouter" onAction="#handleSave" 
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+    
+    <Label text="* Champs obligatoires" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+    
+</VBox>

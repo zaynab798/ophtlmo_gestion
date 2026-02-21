@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.ophtalmo.controllers.MainController"
+      spacing="10" 
+      style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    
+    
+    <Separator/>
+
+    <!-- Contenu principal -->
+    <TabPane VBox.vgrow="ALWAYS">
+        
+        <!-- Onglet Patients -->
+        <Tab text="👥 Gestion des Patients">
+            <VBox spacing="10">
+                <!-- Barre de recherche -->
+                <HBox spacing="10">
+                    <TextField fx:id="searchField" 
+                             promptText="Rechercher un patient..."
+                             HBox.hgrow="ALWAYS"/>
+                </HBox>
+                
+                <!-- Table des patients -->
+                <TableView fx:id="patientsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+                        <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="150"/>
+                        <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="150"/>
+                        <TableColumn fx:id="colAdresse" text="Adresse" prefWidth="250"/>
+                        <TableColumn fx:id="colDateNaisance" text="Date Naissance" prefWidth="250"/>
+
+                    </columns>
+                </TableView>
+                
+                <!-- Boutons d'action -->
+                <HBox spacing="10">
+
+                    <Button text="✏️ Modifier" 
+                            onAction="#handleModifierPatient"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                    <Button text="❌ Supprimer" 
+                            onAction="#handleSupprimerPatient"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                    <Button text="📅 Nouveau RDV" 
+                            onAction="#handleNouveauRendezVous"
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        
+        <!-- Onglet Rendez-vous -->
+        <Tab text="📅 Rendez-vous">
+            <VBox spacing="10">
+                <!-- Filtres -->
+                <HBox spacing="10">
+                    <Label text="Filtrer par date:"/>
+                    <DatePicker fx:id="dateFilter"/>
+                    <Button text="Aujourd'hui" onAction="#handleFiltrerAujourdhui"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Label text="Statut:"/>
+                    <ComboBox fx:id="statutFilter" prefWidth="120"/>
+                </HBox>
+                
+                <!-- Table des rendez-vous -->
+                <TableView fx:id="rdvTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colPatientRdv" text="Patient" prefWidth="200"/>
+                        <TableColumn fx:id="colDateRdv" text="Date/Heure" prefWidth="150"/>
+                        <TableColumn fx:id="colMotifRdv" text="Motif" prefWidth="200"/>
+                        <TableColumn fx:id="colStatutRdv" text="Statut" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                
+                <!-- Boutons d'action -->
+                <HBox spacing="10">
+                    <Button text="➕ Nouveau RDV" 
+                            onAction="#handleNouveauRendezVous"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                    <Button text="✏️ Modifier RDV" 
+                            onAction="#handleModifierRendezVous"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                    <Button text="❌ Annuler RDV" 
+                            onAction="#handleAnnulerRendezVous"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                    <Button text="📋 Détails" 
+                            onAction="#handleVoirDetailsRendezVous"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"
+                            HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        
+        
+        
+    </TabPane>
+    
+    <!-- Barre de statut -->
+    <HBox spacing="10" style="-fx-border-color: #bdc3c7; -fx-border-width: 1 0 0 0; -fx-padding: 10 0 0 0;">
+        <Label fx:id="statusLabel" text="✅ Prêt" style="-fx-text-fill: #27ae60;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+    </HBox>
+    
+<!-- Barre utilisateur -->
+<HBox spacing="10" style="-fx-background-color: #3498db; -fx-padding: 10; -fx-background-radius: 5;">
+    <Label text="👤" style="-fx-text-fill: white;"/>
+    <Label fx:id="userNameLabel" text="Non connecté" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+    <Pane HBox.hgrow="ALWAYS"/>
+    <Label fx:id="userRoleLabel" text="Rôle: Aucun" style="-fx-text-fill: white;"/>
+    <Button fx:id="logoutButton" text="Déconnexion" onAction="#handleLogout" 
+           style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+</HBox>
+</VBox>

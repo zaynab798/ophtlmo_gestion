@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ophtalmo.controllers.LoginController"
+      alignment="CENTER"
+      styleClass="login-root">
+
+    <!-- Carte -->
+    <VBox spacing="22" alignment="CENTER" styleClass="login-card">
+
+        <!-- Logo -->
+        <Label text="OphtalMe" styleClass="app-title"/>
+        <Label text="Welcome" styleClass="login-title"/>
+
+        <!-- Email -->
+        <TextField fx:id="emailField"
+                   promptText="Email address"
+                   styleClass="input-field"/>
+
+        <!-- Password -->
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"
+                       styleClass="input-field"/>
+
+        <!-- Forgot -->
+        <HBox alignment="CENTER_RIGHT" maxWidth="280">
+            <Label text="Forgot password?"
+                   styleClass="forgot-password"/>
+        </HBox>
+
+        <!-- Button -->
+        <Button fx:id="loginButton"
+                text="Sign In"
+                onAction="#handleLogin"
+                styleClass="login-button"
+                defaultButton="true"/>
+               <Button text="S'inscrire" onAction="#handleRegister" 
+                   style="-fx-background-color: #018790; -fx-text-fill: white;-fx-font-weight: bold;"/>
+                   <Button text="Quitter" onAction="#handleExit" 
+                   style="-fx-background-color: #BF092F; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+
+        <!-- Error -->
+        <Label fx:id="errorLabel"
+               visible="false"
+               styleClass="error-label"/>
+
+    </VBox>
+
+</VBox>

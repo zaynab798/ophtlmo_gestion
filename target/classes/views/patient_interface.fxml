@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ophtalmo.controllers.PatientInterfaceController"
+      spacing="25"
+      styleClass="patient-root">
+
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="patient-header">
+        <Label text="Espace Patient" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="userNameLabel" styleClass="header-user"/>
+        <Button text="Déconnexion"
+                onAction="#handleLogout"
+                styleClass="logout-button"/>
+    </HBox>
+
+    <Label fx:id="infoLabel" styleClass="info-label"/>
+
+    <VBox spacing="15" styleClass="card">
+
+        <Label text="Mes rendez-vous" styleClass="card-title"/>
+
+        <TableView fx:id="rdvTable" prefHeight="320" styleClass="rdv-table">
+            <columns>
+                <TableColumn fx:id="colDateRdv" text="Date" prefWidth="180"/>
+                <TableColumn fx:id="colMotifRdv" text="Motif" prefWidth="260"/>
+                <TableColumn fx:id="colStatutRdv" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT">
+            <Button text="Annuler le rendez-vous"
+                    onAction="#handleAnnulerRendezVous"
+                    styleClass="danger-button"/>
+        </HBox>
+
+        
+    </VBox>
+
+</VBox>

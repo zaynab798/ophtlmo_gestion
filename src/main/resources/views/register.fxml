@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ophtalmo.controllers.RegisterController"
+      alignment="CENTER"
+      styleClass="login-root"
+      stylesheets="@register.css">
+
+    <!-- Carte blanche centrée -->
+    <VBox spacing="22" alignment="CENTER" styleClass="login-card">
+
+        <!-- Titres -->
+        <Label text="OphtalMe" styleClass="app-title"/>
+        <Label text="OphtalMe" styleClass="login-title"/>
+
+        <!-- Formulaire -->
+        <GridPane hgap="10" vgap="10" alignment="CENTER">
+            <Label text="Nom*:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="nomField" promptText="Votre nom" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Prénom*:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="prenomField" promptText="Votre prénom" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Téléphone:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="telephoneField" promptText="0612345678" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Date de naissance:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <DatePicker fx:id="dateNaissancePicker" promptText="JJ/MM/AAAA" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Email*:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="emailField" promptText="votre@email.com" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Label text="Mot de passe*:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <PasswordField fx:id="passwordField" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+            <Label text="Confirmer*:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <PasswordField fx:id="confirmPasswordField" styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        </GridPane>
+
+        <!-- Label d’erreur -->
+        <Label fx:id="errorLabel" visible="false" styleClass="error-label"/>
+
+        <!-- Boutons -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel" styleClass="cancel-button"/>
+            <Button fx:id="registerButton" text="S'inscrire" onAction="#handleRegister" styleClass="register-button"/>
+        </HBox>
+
+        <!-- Champ obligatoire -->
+        <Label text="* Champs obligatoires" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+
+    </VBox>
+</VBox>
